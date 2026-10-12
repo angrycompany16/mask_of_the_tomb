@@ -20,12 +20,18 @@ type VectorGraphic struct {
 	drawOrder      int     `debug:"auto"`
 	target         renderer.RenderTarget
 	scaling        float64
+	Hidden         bool
 }
 
 // Note: In some cases this can be optimized by rendering only in init
 func (v *VectorGraphic) Update(cmd *commands.Commands) {
 	v.Graphic.Update(cmd)
 	v.image.Clear()
+
+	if v.Hidden {
+		return
+	}
+
 	v.DrawFunc(v.image)
 
 	gPosX, gPosY := v.Transform2D.GetPos(false)
@@ -50,6 +56,7 @@ func newDefaultVectorGraphic() *VectorGraphic {
 		target:    renderer.ScreenTarget("Playerspace"),
 		drawOrder: 0,
 		scaling:   1,
+		Hidden:    false,
 	}
 }
 
@@ -103,5 +110,11 @@ func WithPivot(x, y float64) utils.Option[VectorGraphic] {
 	return func(vg *VectorGraphic) {
 		vg.pivotX = x
 		vg.pivotY = y
+	}
+}
+
+func WithHidden(hidden bool) utils.Option[VectorGraphic] {
+	return func(vg *VectorGraphic) {
+		vg.Hidden = hidden
 	}
 }

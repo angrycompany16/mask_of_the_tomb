@@ -191,7 +191,7 @@ func MakeLDTKLevelBundle(levelIid string) engine.Bundle {
 				NPCName := ebitenLDTK.As[ebitenLDTK.Enum](NPCField).Value
 				switch NPCName {
 				case "Lemma":
-					entityBundle = makeLemmaBundle(&entity)
+					entityBundle = makeLemmaBundle(&entity, &level)
 				case "Grok":
 					entityBundle = makeGrokBundle(&entity)
 				}

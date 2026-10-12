@@ -9,7 +9,7 @@ import (
 	"mask_of_the_tomb/internal/game/actors/speechbubble"
 )
 
-func makeSpeechBubbleBundle(anchor *transform2D.Transform2D, width, height float64) engine.Bundle {
+func makeSpeechBubbleBundle(anchor *transform2D.Transform2D, width, height, interactPadding float64, hidden bool) engine.Bundle {
 	return func(cmd *commands.Commands, scene *engine.Scene) *engine.Node {
 		tickSprite := sprite.NewSprite(
 			renderer.ScreenTarget("WorldUI"), "sprites/icons/textbox-tick.png",
@@ -18,7 +18,7 @@ func makeSpeechBubbleBundle(anchor *transform2D.Transform2D, width, height float
 		)
 
 		speechBubble := scene.SpawnActor("Speech bubble", speechbubble.NewSpeechBubble(
-			anchor, tickSprite, width, height, 16,
+			anchor, tickSprite, width, height, interactPadding, hidden,
 		), cmd)
 
 		scene.SpawnActor("TickSprite", tickSprite, cmd)

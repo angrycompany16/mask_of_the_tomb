@@ -20,4 +20,8 @@
 - [ ] Make key idle rotation centered around player
 - [ ] Make key render in front of slamboxes and doors
 - [ ] Add some fading / effect when respawning
-- [ ] Next long term goal: NPCs!
+- [ ] Stop music when returning to menu
+- [ ] Stop game visuals (smoothly, ideally) when pausing the game
+- [ ] Add darkening effect when pausing
+- [X] Simplify UI: Remove SelectList, use a 'Next' field in the button instead
+- [ ] New UI fix: It has turned into a tree...

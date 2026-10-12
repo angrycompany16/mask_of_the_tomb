@@ -8,7 +8,6 @@ import (
 	"mask_of_the_tomb/internal/engine/actors/UI/container"
 	"mask_of_the_tomb/internal/engine/actors/UI/cursor"
 	"mask_of_the_tomb/internal/engine/actors/UI/selectable"
-	"mask_of_the_tomb/internal/engine/actors/UI/selectlist"
 	"mask_of_the_tomb/internal/engine/actors/UI/slider"
 	"mask_of_the_tomb/internal/engine/actors/UI/textbox"
 	"mask_of_the_tomb/internal/engine/actors/UI/uigraphic"
@@ -46,39 +45,22 @@ func MakeOptionsbundle() engine.Bundle {
 			),
 		), cmd)
 
-		buttonAlign := selectlist.NewSelectList(
+		// -------------- Buttons ---------------
+
+		focus := selectable.NewFocus(nil)
+
+		buttonAlign :=
 			align.NewAlign(
 				container.NewContainer(
 					nodeactor.NewNode(),
 				),
 				align.WithIsRow(false),
 				align.WithSpacing([]float64{-1}),
-			),
-		)
+			)
 
 		buttonAlignNode := rootAlign.AddChild(buttonAlign, "buttonAlign", engine.MakeOnTreeAdd(buttonAlign, cmd))
 
-		masterAlign := align.NewAlign(
-			container.NewContainer(
-				nodeactor.NewNode(),
-			),
-		)
-
-		masterAlignNode := buttonAlignNode.AddChild(masterAlign, "masterAlign", engine.MakeOnTreeAdd(masterAlign, cmd))
-
-		masterVolume := selectable.NewSelectable(
-			textbox.NewTextBox(
-				container.NewContainer(
-					nodeactor.NewNode(),
-				),
-				"fonts/JSE_AmigaAMOS.ttf",
-				textbox.WithText("Master volume"),
-			),
-			selectable.WithCallback(func(cmd *commands.Commands) {
-			}),
-		)
-
-		masterAlignNode.AddChild(masterVolume, "masterVolume", engine.MakeOnTreeAdd(masterVolume, cmd))
+		// -------------- Master volume ---------------
 
 		masterSlider := slider.NewSlider(
 			selectable.NewSelectable(
@@ -91,32 +73,13 @@ func MakeOptionsbundle() engine.Bundle {
 				),
 				selectable.WithCallback(func(cmd *commands.Commands) {
 				}),
-			), 0, 100, 10, 50,
+				selectable.WithFocus(focus),
+			), 0, 100, 10, 50, "Master volume",
 		)
 
-		masterAlignNode.AddChild(masterSlider, "masterSlider", engine.MakeOnTreeAdd(masterSlider, cmd))
+		buttonAlignNode.AddChild(masterSlider, "masterSlider", engine.MakeOnTreeAdd(masterSlider, cmd))
 
-		musicAlign := align.NewAlign(
-			container.NewContainer(
-				nodeactor.NewNode(),
-			),
-		)
-
-		musicAlignNode := buttonAlignNode.AddChild(musicAlign, "musicAlign", engine.MakeOnTreeAdd(musicAlign, cmd))
-
-		musicVolume := selectable.NewSelectable(
-			textbox.NewTextBox(
-				container.NewContainer(
-					nodeactor.NewNode(),
-				),
-				"fonts/JSE_AmigaAMOS.ttf",
-				textbox.WithText("Music volume"),
-			),
-			selectable.WithCallback(func(cmd *commands.Commands) {
-			}),
-		)
-
-		musicAlignNode.AddChild(musicVolume, "musicVolume", engine.MakeOnTreeAdd(musicVolume, cmd))
+		// -------------- Music volume ---------------
 
 		musicSlider := slider.NewSlider(
 			selectable.NewSelectable(
@@ -128,32 +91,13 @@ func MakeOptionsbundle() engine.Bundle {
 				),
 				selectable.WithCallback(func(cmd *commands.Commands) {
 				}),
-			), 0, 100, 10, 50,
+				selectable.WithFocus(focus),
+			), 0, 100, 10, 50, "Music volume",
 		)
 
-		musicAlignNode.AddChild(musicSlider, "musicSlider", engine.MakeOnTreeAdd(musicSlider, cmd))
+		buttonAlignNode.AddChild(musicSlider, "musicSlider", engine.MakeOnTreeAdd(musicSlider, cmd))
 
-		sfxAlign := align.NewAlign(
-			container.NewContainer(
-				nodeactor.NewNode(),
-			),
-		)
-
-		sfxAlignNode := buttonAlignNode.AddChild(sfxAlign, "sfxAlign", engine.MakeOnTreeAdd(sfxAlign, cmd))
-
-		sfxVolume := selectable.NewSelectable(
-			textbox.NewTextBox(
-				container.NewContainer(
-					nodeactor.NewNode(),
-				),
-				"fonts/JSE_AmigaAMOS.ttf",
-				textbox.WithText("Sfx volume"),
-			),
-			selectable.WithCallback(func(cmd *commands.Commands) {
-			}),
-		)
-
-		sfxAlignNode.AddChild(sfxVolume, "sfxAlign", engine.MakeOnTreeAdd(sfxVolume, cmd))
+		// -------------- Sfx volume ---------------
 
 		sfxSlider := slider.NewSlider(
 			selectable.NewSelectable(
@@ -165,10 +109,15 @@ func MakeOptionsbundle() engine.Bundle {
 				),
 				selectable.WithCallback(func(cmd *commands.Commands) {
 				}),
-			), 0, 100, 10, 50,
+				selectable.WithFocus(focus),
+			), 0, 100, 10, 50, "SFX volume",
 		)
 
-		sfxAlignNode.AddChild(sfxSlider, "sfxSlider", engine.MakeOnTreeAdd(sfxSlider, cmd))
+		buttonAlignNode.AddChild(sfxSlider, "sfxSlider", engine.MakeOnTreeAdd(sfxSlider, cmd))
+
+		// -------------- Quality level ---------------
+
+		qualityLevelFocus := selectable.NewFocus(nil)
 
 		qualityAlign := align.NewAlign(
 			container.NewContainer(
@@ -189,6 +138,7 @@ func MakeOptionsbundle() engine.Bundle {
 			),
 			selectable.WithCallback(func(cmd *commands.Commands) {
 			}),
+			selectable.WithFocus(focus),
 		)
 
 		qualityAlignNode.AddChild(qualityText, "qualityText", engine.MakeOnTreeAdd(qualityText, cmd))
@@ -203,11 +153,12 @@ func MakeOptionsbundle() engine.Bundle {
 			),
 			selectable.WithCallback(func(cmd *commands.Commands) {
 			}),
+			selectable.WithFocus(focus),
 		)
 
 		qualitySelectableNode := qualityAlignNode.AddChild(qualitySelectable, "qualitySelectable", engine.MakeOnTreeAdd(qualitySelectable, cmd))
 
-		qualityOption := selectlist.NewSelectList(
+		qualityOption :=
 			align.NewAlign(
 				container.NewContainer(
 					nodeactor.NewNode(),
@@ -215,8 +166,7 @@ func MakeOptionsbundle() engine.Bundle {
 				),
 				align.WithIsRow(true),
 				align.WithSpacing([]float64{1, 1, 1}),
-			),
-		)
+			)
 
 		qualityOptionNode := qualitySelectableNode.AddChild(qualityOption, "qualityOption", engine.MakeOnTreeAdd(qualityOption, cmd))
 
@@ -230,6 +180,7 @@ func MakeOptionsbundle() engine.Bundle {
 			),
 			selectable.WithCallback(func(cmd *commands.Commands) {
 			}),
+			selectable.WithFocus(qualityLevelFocus),
 		)
 
 		qualityOptionNode.AddChild(qualityLow, "qualityLow", engine.MakeOnTreeAdd(qualityLow, cmd))
@@ -244,6 +195,7 @@ func MakeOptionsbundle() engine.Bundle {
 			),
 			selectable.WithCallback(func(cmd *commands.Commands) {
 			}),
+			selectable.WithFocus(qualityLevelFocus),
 		)
 
 		qualityOptionNode.AddChild(qualityMid, "qualityMid", engine.MakeOnTreeAdd(qualityMid, cmd))
@@ -258,6 +210,7 @@ func MakeOptionsbundle() engine.Bundle {
 			),
 			selectable.WithCallback(func(cmd *commands.Commands) {
 			}),
+			selectable.WithFocus(qualityLevelFocus),
 		)
 
 		qualityOptionNode.AddChild(qualityHigh, "qualityHigh", engine.MakeOnTreeAdd(qualityHigh, cmd))
@@ -276,13 +229,17 @@ func MakeOptionsbundle() engine.Bundle {
 				scenemanager, _ := commands.Get[engine.SceneManager](cmd)
 				scenemanager.SpawnScene("MainMenu", cmd)
 			}),
+			selectable.WithFocus(focus),
 		)
 
 		buttonAlignNode.AddChild(backButton, "backButton", engine.MakeOnTreeAdd(backButton, cmd))
 
+		selectable.LinkFromList(true, masterSlider.Selectable, musicSlider.Selectable, sfxSlider.Selectable, qualitySelectable, backButton)
+		selectable.LinkFromList(false, qualityLow, qualityMid, qualityHigh)
+
 		selectSound := sound.NewSoundPlayer(
 			sound.WithSoundData("sfx/select3.ogg", false, "select"),
-			sound.WithStartTriggers(buttonAlign.OnSelectEv, qualityOption.OnSelectEv, masterSlider.OnChangeEv, musicSlider.OnChangeEv, sfxSlider.OnChangeEv),
+			// sound.WithStartTriggers(buttonAlign.OnSelectEv, qualityOption.OnSelectEv, masterSlider.OnChangeEv, musicSlider.OnChangeEv, sfxSlider.OnChangeEv),
 		)
 
 		rootAlign.AddChild(selectSound, "selectSound", engine.MakeOnTreeAdd(selectSound, cmd))

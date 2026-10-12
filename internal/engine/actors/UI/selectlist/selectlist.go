@@ -117,14 +117,14 @@ func (b *SelectList) Update(cmd *commands.Commands) {
 		for _, selectableNode := range selectableNodes {
 			selectable, _ := engine.As[*selectable.Selectable](selectableNode.GetValue())
 
-			if selectValue == selectable.Selected {
+			if selectValue == selectable.Selected() {
 				continue
 			}
 			selectable.SetSelectState(selectValue)
 		}
 
 		if selectable, ok := engine.As[*selectable.Selectable](child.GetValue()); ok {
-			if selectValue != selectable.Selected {
+			if selectValue != selectable.Selected() {
 				selectable.SetSelectState(selectValue)
 			}
 		}

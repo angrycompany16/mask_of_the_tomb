@@ -10,23 +10,24 @@ import (
 
 type Slider struct {
 	*selectable.Selectable
-	Min        float64
-	Max        float64
-	Step       float64
-	Default    float64
-	val        float64
-	OnChangeEv *events.Event
+	Description string
+	Min         float64
+	Max         float64
+	Step        float64
+	Default     float64
+	val         float64
+	OnChangeEv  *events.Event
 }
 
 func (s *Slider) Init(cmd *commands.Commands) {
 	s.Selectable.Init(cmd)
-	s.Text = fmt.Sprintf("< %d%% >", int(s.val))
+	s.Text = fmt.Sprintf("%s: < %d%% >", s.Description, int(s.val))
 }
 
 func (s *Slider) Update(cmd *commands.Commands) {
 	s.Selectable.Update(cmd)
 
-	if !s.Selected {
+	if !s.Selected() {
 		return
 	}
 
@@ -43,17 +44,18 @@ func (s *Slider) Update(cmd *commands.Commands) {
 
 	// lovely
 	s.val = maths.Clamp(s.val, s.Min, s.Max)
-	s.Text = fmt.Sprintf("< %d%% >", int(s.val))
+	s.Text = fmt.Sprintf("%s: < %d%% >", s.Description, int(s.val))
 }
 
-func NewSlider(selectable *selectable.Selectable, min, max, step, _default float64) *Slider {
+func NewSlider(selectable *selectable.Selectable, min, max, step, _default float64, description string) *Slider {
 	return &Slider{
-		Selectable: selectable,
-		Min:        min,
-		Max:        max,
-		Step:       step,
-		Default:    _default,
-		val:        _default,
-		OnChangeEv: events.NewEvent(),
+		Selectable:  selectable,
+		Description: description,
+		Min:         min,
+		Max:         max,
+		Step:        step,
+		Default:     _default,
+		val:         _default,
+		OnChangeEv:  events.NewEvent(),
 	}
 }

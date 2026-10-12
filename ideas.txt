@@ -34,3 +34,7 @@ GMtk videos for Inspiration.
 Note that this doesn't mean that each level needs its own completely unique mechanic, but
 it does mean that each level should utilize some kind of (unique) rule or logical 
 conclusion.
+
+A code idea: WE can pretty much entirely remove the need for the selectlist in UI (which is buggy and shitty)
+by letting each button specify which one is the 'next'. This allows us to implement arrow key button nav, while probably 
+fixing or at least enabling a fix for lots of issues!
