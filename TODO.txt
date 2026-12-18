@@ -40,3 +40,4 @@ Bug and improvement list:
   of stuff. It would be better if we just manually re-rectify whenever we actually
 	change the level geometry.
 - Seems like audio doesn't work with headphones...
+- Cr

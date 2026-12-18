@@ -158,7 +158,8 @@ func newConfig() Config {
 
 func newProfile() Profile {
 	return Profile{
-		SaveScene: "d5ae6780-1030-11f0-996f-efbed2df7e2d",
+		SaveScene: "d5ae6780-1030-11f0-996f-efbed2df7e2d", // Is this actually a good deafult value?
+		// Yes it is sensible enough. But why don't the buttons work?
 		Inventory: Inventory{
 			Keys: make(map[string]*Key),
 		},

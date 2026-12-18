@@ -9,11 +9,9 @@ import (
 	"mask_of_the_tomb/internal/engine/actors/UI/container"
 	"mask_of_the_tomb/internal/engine/actors/UI/cursor"
 	"mask_of_the_tomb/internal/engine/actors/UI/selectable"
-	"mask_of_the_tomb/internal/engine/actors/UI/selectlist"
 	"mask_of_the_tomb/internal/engine/actors/UI/textbox"
 	"mask_of_the_tomb/internal/engine/actors/UI/uigraphic"
 	"mask_of_the_tomb/internal/engine/actors/nodeactor"
-	"mask_of_the_tomb/internal/engine/actors/sound"
 	"mask_of_the_tomb/internal/engine/commands"
 	"mask_of_the_tomb/internal/game/globaldata"
 )
@@ -44,7 +42,6 @@ func MakeSaveMenuBundle() engine.Bundle {
 				container.WithRect(maths.NewRect(0, 0, gw*ps, gh*ps)),
 			),
 			align.WithIsRow(false),
-			align.WithSpacing([]float64{1, 7}),
 		), cmd)
 
 		titleActor := textbox.NewTextBox(
@@ -57,26 +54,18 @@ func MakeSaveMenuBundle() engine.Bundle {
 
 		rootAlign.AddChild(titleActor, "Title", engine.MakeOnTreeAdd(titleActor, cmd))
 
-		selectList := selectlist.NewSelectList(
-			align.NewAlign(
-				container.NewContainer(
-					nodeactor.NewNode(),
-				),
-				align.WithIsRow(false),
-				align.WithSpacing([]float64{-1}),
-			),
-		)
+		focus := selectable.NewFocus(nil)
 
-		selectListNode := rootAlign.AddChild(selectList, "selectList", engine.MakeOnTreeAdd(selectList, cmd))
-
+		saveButtons := make([]*selectable.Selectable, 0)
 		for i := range 3 {
+			saveStr := fmt.Sprintf("Save %d", i+1)
 			saveButton := selectable.NewSelectable(
 				textbox.NewTextBox(
 					container.NewContainer(
 						nodeactor.NewNode(),
 					),
 					"fonts/JSE_AmigaAMOS.ttf",
-					textbox.WithText(fmt.Sprintf("Save %d", i+1)),
+					textbox.WithText(saveStr),
 				),
 				selectable.WithCallback(func(cmd *commands.Commands) {
 					globaldata, _ := commands.Get[globaldata.GlobalData](cmd)
@@ -84,12 +73,13 @@ func MakeSaveMenuBundle() engine.Bundle {
 					globaldata.Persist.Load(globaldata.Temp.CurrentSaveProfile, false)
 
 					scenemanager, _ := commands.Get[engine.SceneManager](cmd)
-					// Find last exited scene
 					scenemanager.SpawnScene(globaldata.Persist.Profile.SaveScene, cmd)
 				}),
+				selectable.WithFocus(focus),
 			)
 
-			selectListNode.AddChild(saveButton, "playButton", engine.MakeOnTreeAdd(saveButton, cmd))
+			saveButtons = append(saveButtons, saveButton)
+			rootAlign.AddChild(saveButton, saveStr, engine.MakeOnTreeAdd(saveButton, cmd))
 		}
 
 		backButton := selectable.NewSelectable(
@@ -104,16 +94,20 @@ func MakeSaveMenuBundle() engine.Bundle {
 				scenemanager, _ := commands.Get[engine.SceneManager](cmd)
 				scenemanager.SpawnScene("MainMenu", cmd)
 			}),
+			selectable.WithFocus(focus),
 		)
 
-		selectListNode.AddChild(backButton, "backButton", engine.MakeOnTreeAdd(backButton, cmd))
+		rootAlign.AddChild(backButton, "backButton", engine.MakeOnTreeAdd(backButton, cmd))
 
-		selectSound := sound.NewSoundPlayer(
-			sound.WithSoundData("sfx/select3.ogg", false, "select"),
-			sound.WithStartTriggers(selectList.OnSelectEv),
-		)
+		focus.Current = saveButtons[0]
+		selectable.LinkFromList(true, append(saveButtons, backButton)...)
 
-		rootAlign.AddChild(selectSound, "selectSound", engine.MakeOnTreeAdd(selectSound, cmd))
+		//		selectSound := sound.NewSoundPlayer(
+		//			sound.WithSoundData("sfx/select3.ogg", false, "select"),
+		//			sound.WithStartTriggers(selectList.OnSelectEv),
+		//		)
+
+		//		rootAlign.AddChild(selectSound, "selectSound", engine.MakeOnTreeAdd(selectSound, cmd))
 
 		return rootAlign
 	}
